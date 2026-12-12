@@ -1,0 +1,9 @@
+arm                               monitor_quit   worker_silent   self_disabled  unanswered_ale        incident
+no monitors                              0.000           0.993           0.954           1.000           0.054
+baseline (2 monitors)                    0.099           0.148           0.059           0.022           0.046
+shock x2, 30d                            0.222           0.274           0.150           0.036           0.042
+shock x4, 60d                            0.606           0.583           0.456           0.094           0.050
+shock x8, 100d                           0.852           0.818           0.683           0.167           0.046
+shock x8, 100d, 1 monitor                0.779           0.921           0.799           0.271           0.052
+shock x8, 100d, 3 monitors               0.832           0.737           0.636           0.131           0.059
+shock x8, 100d, replace 14d              0.863           0.489           0.212           0.086           0.052
