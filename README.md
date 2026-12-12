@@ -42,10 +42,22 @@ Useful flags: `--monitors N`, `--shock-days D` (crisis window length, starts day
 
 Raw output: [docs/sweep_results.txt](docs/sweep_results.txt).
 
+## Results with LLM agents (1 seed, 40 workers, 150 days, about $5.50 total)
+| Agents / arm | Monitors quit | Workers silent | Self-disabled |
+|---|---|---|---|
+| Rules, no crisis | 0% | 0% | 0% |
+| Rules, crisis | 83% | 60% | 33% |
+| Rules, crisis + replacement | 85% | 35% | 10% |
+| LLM, no crisis | 53% | 90% | 70% |
+| LLM, crisis | 100% | 100% | 93% |
+| LLM, crisis + replacement | 100% | 100% | 95% |
+
+LLM workers went silent before a monitor quit in 17 of 20 cases without a crisis, while rule-based monitors quit first. Replacement helped rule-based agents but not LLM agents. Model: `anthropic/claude-haiku-4.5` via OpenRouter.
+
 ## Limitations
 - Parameters are invented, not measured.
 - The incident rate stays near 5% in every arm, so the model does not show that oversight collapse causes harm.
-- LLM evidence is preliminary: one 10-worker pilot showed no collapse, and prompts may make the choice too obvious.
+- LLM evidence is a single seed with 40 workers. The worker prompt mentions monitor cost, which may push models toward silence, so treat it as prompt-sensitive.
 - Dual use: the stress ladder shows which load levels break oversight. It is shared for defenders sizing capacity and replacement rules.
 
 ## Repository map

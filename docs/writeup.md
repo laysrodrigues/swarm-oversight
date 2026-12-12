@@ -23,13 +23,13 @@ Worker agents move through four modes: nominal, surge, degraded and critical. Cr
 1. Collapse is gradual in stress, not a cliff: both failures rise together.
 2. Quitting and silence are coupled. Unanswered reports teach silence, and silent workers stop generating the signal monitors need.
 3. A protocol rule, replacing a quit monitor, did not stop monitors from quitting but cut silent workers by about 40% and self-disabled workers by about two thirds. This is constitutional control: a rule changes the equilibrium without changing any agent's goal.
-4. A short LLM-agent pilot (10 workers, 30 days, 602 calls, $0.065) showed no collapse, and the agents answered almost every report. We could not tell whether this is real cooperativeness or a prompt that makes the choice obvious.
+4. LLM agents (one seed, 40 workers, 150 days) collapse more than rules: with no crisis 90% of workers go silent and 70% self-disable (rules: 0%), and silence comes before a monitor quits in 17 of 20 cases. Replacement, which helped rules (self-disabling 33% to 10%), did not help LLM agents (93% vs 95%).
 
 ## Limitations
 - Parameters are invented. The model shows mechanisms, not magnitudes.
 - The incident rate stayed near 5% in every arm, so we do not show that oversight collapse increases incidents. The protective effect of contact is probably too weak in the model.
-- The LLM pilot is too small to support any claim.
+- The LLM result is one seed, and the worker prompt mentions monitor cost, which may push models toward silence.
 - Dual use: the stress ladder shows which load levels break oversight, which could guide an attacker who floods monitors. We share it for defenders designing capacity and replacement rules.
 
 ## Next
-Larger LLM runs with prompts that do not telegraph the answer, stronger links between oversight collapse and incidents, and escalation tiers as extra rules.
+LLM runs with several seeds and a prompt that does not mention monitor cost, stronger links between oversight collapse and incidents, and escalation tiers as extra rules.
